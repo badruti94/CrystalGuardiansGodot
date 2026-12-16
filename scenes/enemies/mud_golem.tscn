@@ -1,0 +1,21 @@
+[gd_scene load_steps=4 format=3 uid="uid://btk8n3x5qr2yp"]
+
+[ext_resource type="Script" path="res://scripts/enemies/mud_golem.gd" id="1_golem"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_1"]
+radius = 0.3
+height = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(0.5, 0.3, 0.2, 1)
+
+[node name="MudGolem" type="Node3D"]
+script = ExtResource("1_golem")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("CapsuleMesh_1")
+surface_material_override/0 = SubResource("StandardMaterial3D_1")
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]

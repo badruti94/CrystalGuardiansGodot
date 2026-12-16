@@ -1,0 +1,90 @@
+[gd_scene load_steps=2 format=3 uid="uid://bxn5k2qr8xwxpj"]
+
+[ext_resource type="Script" path="res://scenes/main_simple.gd" id="1_main"]
+
+[node name="Main" type="Node3D"]
+script = ExtResource("1_main")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.5, 0.866, 0, -0.866, 0.5, 4, 10, 6)
+projection = 1
+size = 10.0
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.707107, 0.707107, 0, -0.707107, 0.707107, 0, 10, 0)
+light_energy = 1.5
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="EnergyLabel" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 250.0
+offset_bottom = 70.0
+theme_override_font_sizes/font_size = 32
+theme_override_colors/font_color = Color(1, 0.9, 0.2, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 4
+text = "Energy: 150"
+
+[node name="WaveLabel" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 70.0
+offset_right = 250.0
+offset_bottom = 110.0
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+text = "Wave: 0"
+
+[node name="HealthLabel" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 110.0
+offset_right = 300.0
+offset_bottom = 150.0
+theme_override_font_sizes/font_size = 24
+theme_override_colors/font_color = Color(1, 0.3, 0.3, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 3
+text = "Base Health: 100"
+
+[node name="StatusLabel" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 660.0
+offset_right = 700.0
+offset_bottom = 710.0
+theme_override_font_sizes/font_size = 20
+theme_override_colors/font_color = Color(0.8, 0.8, 1, 1)
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 2
+text = "Click a gem button, then click grid to place"
+
+[node name="GemButtons" type="VBoxContainer" parent="UI"]
+offset_left = 1020.0
+offset_top = 30.0
+offset_right = 1240.0
+offset_bottom = 230.0
+
+[node name="ShardShooterBtn" type="Button" parent="UI/GemButtons"]
+custom_minimum_size = Vector2(220, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "💎 Shard Shooter
+Cost: 100"
+
+[node name="EnergyGemBtn" type="Button" parent="UI/GemButtons"]
+custom_minimum_size = Vector2(220, 70)
+layout_mode = 2
+theme_override_font_sizes/font_size = 22
+text = "⚡ Energy Gem
+Cost: 50"
+
+[node name="StartWaveBtn" type="Button" parent="UI"]
+offset_left = 500.0
+offset_top = 30.0
+offset_right = 780.0
+offset_bottom = 100.0
+theme_override_font_sizes/font_size = 28
+theme_override_colors/font_color = Color(1, 1, 1, 1)
+text = "🚀 START WAVE"
